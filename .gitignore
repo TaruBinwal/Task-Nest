@@ -1,0 +1,26 @@
+# Ignore node_modules in frontend and backend
+**/node_modules/
+
+# Ignore log files
+*.log
+
+# Ignore environment variables
+**/.env
+
+# Ignore build output
+**/dist/
+**/build/
+
+# Ignore system/OS files
+.DS_Store
+Thumbs.db
+
+# Ignore VS Code settings folder
+.vscode/
+
+# Optional: Ignore coverage if using testing
+coverage/
+
+# Ignore yarn or pnpm lock files if you're using npm
+yarn.lock
+pnpm-lock.yaml
