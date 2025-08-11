@@ -14,3 +14,5 @@ const Topbar = ({ theme }) => {
     </header>
   );
 };
+
+export default Topbar;

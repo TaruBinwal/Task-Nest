@@ -11,23 +11,27 @@ const Login =  ()=> {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
-  const [ password, setPassword] = useState();
+  const [ password, setPassword] = useState("");
+  
 
      const handleSubmit = async (e)=> {
       e.preventDefault();
-      try {
-        const {data} = await axios.post("/api/login", {
-          email, 
-          password
-        });
+      // try {
+      //   const {data} = await axios.post("/api/login", {
+      //     email, 
+      //     password
+      //   });
 
-        setToken(data.token);
-        setUser(data.user);
-        navigate("/dashboard");
-      } catch (error) {
-          console.error("Login failed:", error);
-         alert("Invalid credentials");
-      }
+      //   setToken(data.token);
+      //   setUser(data.user);
+      //   navigate("/dashboard");
+      // } catch (error) {
+      //     console.error("Login failed:", error);
+      //    alert("Invalid credentials");
+      // }
+     // navigate("/dashboard/user");
+     navigate("/dashboard"); //
+
      };
 
 

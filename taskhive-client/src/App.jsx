@@ -2,33 +2,46 @@ import { Routes, Route } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import PrivateRoute from "./routes/PrivateRoute";
-import Dashboard from "./pages/Dashboard";
-import TaskList from "./pages/TaskList";
-import TeamPage from "./pages/TeamPage";
 
+// User pages
+import UserLayout from "./layout/UserLayout";
+import UserHomePage from "./pages/User/UserHomePage";
+import MyTasks from "./pages/User/MyTask";
+import MyTeam from "./pages/User/MyTeam";
+
+// Admin pages
+import AdminLayout from "./layout/AdminLayout";
+import AdminHomePage from "./pages/admin/AdminHomePage";
+import ManageTasks from "./pages/admin/ManageTask";
+import TeamManagement from "./pages/admin/TeamManagement";
+import CreateTask from "./pages/admin/CreateTask";
+// <Route path="/" element={<Login />} />
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      {/* Public routes */}
+      <Route path="/" element={<UserLayout />}>
+  <Route index element={<UserHomePage />} />
+</Route>
+     
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      {/* Later: add PrivateRoute and AdminRoute */}
-      
-      {/* ✅ Protected Route using Outlet */}
-      <Route path="/dashboard" element={<PrivateRoute />}>
-        <Route index element={<Dashboard />} />
-        <Route path="tasks" element={<TaskList />} />
-        <Route path="team" element={<TeamPage />} />
-        {/* Add more nested routes as needed */}
-      </Route>
 
-        <Route path="/dashboard/admin" element={<PrivateRoute />}>
-        <Route element={<AdminLayout />}>
-        <Route index element={<AdminHomePage />} />
-        <Route path="tasks" element={<ManageTasks />} />
-        <Route path="team" element={<TeamManagement />} />
-        <Route path="create-task" element={<CreateTask />} />
-    </Route>
+      {/* ✅ Protected routes */}
+      <Route path="/dashboard" element={<PrivateRoute />}>
+        {/* 🟦 USER layout & pages */}
+       <Route path="user" element={<UserLayout />}>
+          <Route index element={<UserHomePage />} />
+          <Route path="tasks" element={<MyTasks />} />
+          <Route path="team" element={<MyTeam />} />
+        </Route>
+        {/* 🟥 ADMIN layout & pages */}
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<AdminHomePage />} />
+          <Route path="tasks" element={<ManageTasks />} />
+          <Route path="team" element={<TeamManagement />} />
+          <Route path="create-task" element={<CreateTask />} />
+        </Route>
       </Route>
     </Routes>
   );
